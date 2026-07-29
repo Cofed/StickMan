@@ -1,0 +1,2 @@
+.menu-quick-icons{display:flex;gap:6px}.menu-quick-icons .btn{width:36px;height:36px;padding:0;font-size:16px;border-radius:9px;color:#8fb5e8}.menu-quick-icons .btn:hover{color:#fff;border-color:#5ad0ff;box-shadow:0 0 14px rgba(90,208,255,.35)}
+@media(max-width:760px){.menu-quick-icons{display:none}}

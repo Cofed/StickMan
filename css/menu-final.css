@@ -1,0 +1,21 @@
+/* FINAL LOBBY PASS — full-screen cinematic game lobby, not a web dashboard */
+#screen-menu { background:#02050d; padding:0; }
+#screen-menu .menu-wrap { width:100vw;min-height:100vh;height:100vh;margin:0;border:0;border-radius:0;display:grid;grid-template-rows:82px minmax(0,1fr) 60px;background:#02050d; }
+#screen-menu .menu-topbar { height:auto;min-height:82px; }
+#screen-menu .menu-layout { min-height:0;height:auto;grid-template-columns:240px minmax(0,1fr) 360px; }
+#screen-menu .menu-hero { background-image:linear-gradient(90deg,rgba(3,8,20,.42),rgba(3,8,20,.05) 44%,rgba(3,8,20,.58)),linear-gradient(0deg,rgba(3,7,17,.88),transparent 48%,rgba(3,7,17,.08)),url('../assets/menu-hero.png');background-position:center;background-size:cover; }
+#screen-menu .menu-hero:before { display:none; }
+#screen-menu .menu-hero:after { opacity:.1;mix-blend-mode:screen; }
+#screen-menu .hero-eyebrow { margin-top:-40px;text-shadow:0 2px 10px #000; }
+#screen-menu .menu-hero h1 { font-size:clamp(42px,5.4vw,94px);text-shadow:0 4px 30px #02050d,0 0 32px rgba(124,93,255,.5); }
+#screen-menu .menu-hero p { text-shadow:0 2px 10px #000; }.hero-weapon-mark { display:none; }
+#screen-menu .menu-dashboard { overflow-y:auto;min-height:0;padding:18px 14px;background:linear-gradient(90deg,rgba(5,11,26,.8),rgba(5,10,23,.94)); }
+#screen-menu .dash-card { flex-shrink:0; }.dash-update { min-height:128px; }
+#screen-menu .menu-sidebar { overflow-y:auto;min-height:0; }.menu-sidebar::-webkit-scrollbar,.menu-dashboard::-webkit-scrollbar { width:4px; }.menu-sidebar::-webkit-scrollbar-thumb,.menu-dashboard::-webkit-scrollbar-thumb { background:rgba(84,135,255,.38); }
+#screen-menu .menu-sidebar .menu-primary { position:absolute;left:calc(240px + (100% - 240px - 360px)/2 - 160px);bottom:74px;width:320px; }
+#screen-menu .menu-sidebar .menu-primary .btn { height:66px; }
+#screen-menu .menu-footer { height:auto; }
+#screen-menu .menu-footer span { transition:color .2s,transform .2s;text-shadow:0 0 12px currentColor; }.menu-footer span:hover { color:#fff;transform:translateY(-3px); }
+/* intentional, compact spacing on 768px-tall screens */
+@media(max-height:800px) and (min-width:761px){#screen-menu .menu-topbar{min-height:70px;padding:8px 16px}#screen-menu .menu-wrap{grid-template-rows:70px minmax(0,1fr) 52px}#screen-menu .menu-sidebar{padding-top:12px}#screen-menu .menu-sidebar .logo{margin-bottom:12px}#screen-menu .menu-sidebar .menu-section-grid .btn{min-height:40px}#screen-menu .dash-card{padding:12px}.dash-card strong{margin:8px 0}.dash-update{min-height:110px}#screen-menu .menu-sidebar .menu-primary{bottom:62px}}
+@media(max-width:760px){#screen-menu .menu-wrap{height:auto;min-height:100vh;display:block}#screen-menu .menu-topbar{min-height:70px}#screen-menu .menu-layout{height:auto;display:flex}.menu-hero{min-height:440px!important}.menu-dashboard{min-height:auto!important}.menu-sidebar .menu-primary{position:fixed!important;left:16px!important;right:16px!important;bottom:14px!important;width:auto!important;z-index:30}.menu-footer{display:none}}
