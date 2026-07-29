@@ -14,7 +14,7 @@ SM.UI = {
 
   init() {
     const $ = id => document.getElementById(id);
-    ['menu','characters','weapons','pets','skills','achievements','stats','shop','settings','quests','leaderboards','patchnotes','credits','cosmetics',
+    ['menu','characters','weapons','inventory','pets','skills','achievements','stats','shop','settings','quests','leaderboards','patchnotes','credits','cosmetics',
       'hud','hud-top','hp-fill','shield-fill','xp-fill','hud-level','hud-time','hud-gold','hud-gems','hud-wave','hud-weapons','bossbar','bossbar-fill','bossbar-name',
       'event-banner','event-name','event-timer-fill','levelup','levelup-cards','levelup-reroll','pause-menu','gameover','gameover-body','boss-intro',
       'blessing','blessing-cards','merchant','merchant-cards','toasts','banner','banner-title','banner-sub','confetti-layer','menu-currency','update-popup',
@@ -36,6 +36,7 @@ SM.UI = {
     if (name === 'menu') this.refreshMenu();
     if (name === 'characters') this.buildCharacters();
     if (name === 'weapons') this.buildWeapons();
+    if (name === 'inventory') this.buildInventory();
     if (name === 'pets') this.buildPets();
     if (name === 'skills') this.buildSkills();
     if (name === 'achievements') this.buildAchievements();
@@ -69,6 +70,16 @@ SM.UI = {
     bind('btn-quit', () => { SM.Game.togglePause(false); SM.Game.endRun(); });
     bind('btn-dash', () => { SM.Input.keys.Space = true; setTimeout(() => SM.Input.keys.Space = false, 100); });
     this.el.levelup_reroll.addEventListener('click', () => SM.Game.reroll());
+    // One delegated interaction layer keeps dynamically-created cards and menu buttons consistent.
+    document.addEventListener('pointerdown', e => {
+      const target = e.target.closest('.btn, .card, .cosm-item, .char-card, .pet-card, .skill-card');
+      if (!target) return;
+      const r = target.getBoundingClientRect(), ripple = document.createElement('i');
+      ripple.className = 'ui-ripple'; ripple.style.left = (e.clientX - r.left) + 'px'; ripple.style.top = (e.clientY - r.top) + 'px';
+      target.appendChild(ripple); setTimeout(() => ripple.remove(), 520);
+      if (target.classList.contains('btn')) SM.Audio.sfx('click');
+    });
+    document.addEventListener('pointerover', e => { if (e.target.closest('.btn')) SM.Audio.sfx('hover'); });
     // touch joystick
     this.initJoystick();
   },
@@ -401,6 +412,7 @@ SM.UI = {
       ['btn-weekly', '🗓️ Weekly Challenge', ''],
       [null, '🦸 Characters', '', 'characters'],
       [null, '⚔️ Weapons', '', 'weapons'],
+      [null, '🎒 Armory', '', 'inventory'],
       [null, '🐾 Pets', '', 'pets'],
       [null, '🌳 Skill Tree', '', 'skills'],
       [null, '🧴 Cosmetics', '', 'cosmetics'],
@@ -426,6 +438,17 @@ SM.UI = {
     bind('btn-quick', () => this.startRun({ quick: true }));
     bind('btn-daily', () => this.showChallenge('daily'));
     bind('btn-weekly', () => this.showChallenge('weekly'));
+  },
+
+  /* ---------------- INVENTORY / ARMORY ---------------- */
+  buildInventory() {
+    const save = SM.Save.data, body = document.getElementById('inventory-body');
+    const unlocked = new Set(save.unlockedWeapons || SM.WEAPONS.map(w => w.id));
+    document.getElementById('inventory-count').textContent = `${unlocked.size} / ${SM.WEAPONS.length} discovered`;
+    const selected = SM.WEAPON_MAP[SM.CHARACTER_MAP[save.selectedChar].weapon];
+    body.innerHTML = `<div class="armory-hero"><div class="armory-orb">${selected.i}</div><div><div class="armory-kicker">EQUIPPED STARTER</div><h3>${selected.n}</h3><p>${selected.desc}</p></div></div>
+      <div class="armory-filter"><b>COLLECTION</b><span>Every weapon evolves through eight levels and branches into two endgame paths.</span></div>
+      <div class="armory-grid">${SM.WEAPONS.map((w, i) => `<div class="armory-item ${unlocked.has(w.id) ? '' : 'locked'}" style="--wc:${w.c}"><span class="armory-index">${String(i + 1).padStart(2, '0')}</span><span class="armory-icon">${w.i}</span><b>${w.n}</b><small>${unlocked.has(w.id) ? 'DISCOVERED' : 'LOCKED'}</small></div>`).join('')}</div>`;
   },
 
   /* ---------------- CHARACTERS ---------------- */

@@ -112,6 +112,7 @@ SM.Audio = {
     const base = 300 + (hashStr(el || 'physical') % 200);
     switch (name) {
       case 'shoot': this.tone(base + 200, 0.07, 'square', 0.10, -120); break;
+      case 'step': this.noise(0.035, 0.025, 700); break;
       case 'slash': this.noise(0.09, 0.13, 2800); this.tone(base + 520, 0.12, 'sawtooth', 0.08, -260); break;
       case 'hit': this.noise(0.06, 0.12, 900); break;
       case 'crit': this.tone(900, 0.1, 'square', 0.16, -500); this.noise(0.08, 0.14, 1600); break;

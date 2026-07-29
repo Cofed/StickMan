@@ -275,7 +275,15 @@ SM.Game = {
       p.x += mv.x * spd * dt * (mv.m || 1);
       p.y += mv.y * spd * dt * (mv.m || 1);
     }
-    if (mv.x || mv.y) p.walkT += dt * spd * 0.045;
+    if (mv.x || mv.y) {
+      p.walkT += dt * spd * 0.045;
+      p._stepT = (p._stepT || 0) - dt;
+      if (p._stepT <= 0 && p.dashT <= 0) {
+        p._stepT = 0.23;
+        SM.Audio.sfx('step');
+        SM.Particles.spawn(p.x, p.y + 10, { speed: 18, ang: Math.PI / 2, life: 0.16, size: 2.2, color: 'rgba(180,210,255,.35)', drag: 5 });
+      }
+    } else p._stepT = 0;
     SM.Save.data.stats.distance += Math.hypot(mv.x, mv.y) * spd * dt * 0.01;
     p.iframes = Math.max(0, p.iframes - dt);
     p.hurtT = Math.max(0, p.hurtT - dt);
@@ -445,7 +453,7 @@ SM.Game = {
       statuses: {}, ai: arch.ai,
       t: rand(10), atkCd: rand(0.5, 1.5), hitCd: 0,
       alpha: 1, flash: 0, dir: 0,
-      state: null, stateT: 0, orbAng: rand(TAU), orbR: rand(200, 320)
+      state: null, stateT: 0, spawnT: 0.36, orbAng: rand(TAU), orbR: rand(200, 320)
     };
     if (o.elite) {
       e.hp *= 9; e.dmg *= 1.4; e.r *= 1.55; e.xp *= 6; e.gold *= 8;
@@ -465,7 +473,7 @@ SM.Game = {
     const repel = run.eventFx.repel;
     for (let i = run.enemies.length - 1; i >= 0; i--) {
       const e = run.enemies[i];
-      e.t += dt; e.flash = Math.max(0, e.flash - dt * 4);
+      e.t += dt; e.spawnT = Math.max(0, (e.spawnT || 0) - dt); e.flash = Math.max(0, e.flash - dt * 4);
       e.hitCd = Math.max(0, e.hitCd - dt);
       this.applyStatuses(e, dt);
       if (e.hp <= 0) { this.killEnemy(i); continue; }
@@ -2215,7 +2223,11 @@ SM.Game = {
   drawEnemy(ctx, e, x, y) {
     const col = e.statuses.freeze ? '#9adfff' : (e.flash > 0.3 ? '#ffffff' : e.arch.c);
     ctx.save();
-    ctx.globalAlpha = e.alpha !== undefined ? e.alpha : 1;
+    ctx.globalAlpha = (e.alpha !== undefined ? e.alpha : 1) * (e.spawnT > 0 ? clamp(1 - e.spawnT / 0.36, 0.15, 1) : 1);
+    if (e.spawnT > 0) {
+      ctx.strokeStyle = hexA(e.arch.c, 0.55); ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.arc(x, y, e.r + (1 - e.spawnT / 0.36) * 16, 0, TAU); ctx.stroke();
+    }
     if (e.elite) {
       ctx.shadowColor = '#e0b0ff'; ctx.shadowBlur = 16;
       ctx.strokeStyle = '#e0b0ff'; ctx.lineWidth = 2.5;

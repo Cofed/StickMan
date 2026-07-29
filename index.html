@@ -11,6 +11,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Rubik:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
 <link rel="stylesheet" href="css/overhaul.css">
+<link rel="stylesheet" href="css/aaa-polish.css">
 </head>
 <body>
 <canvas id="game-canvas"></canvas>
@@ -71,8 +72,12 @@
   <div id="char-grid" class="grid"></div>
 </div>
 <div class="screen" id="screen-weapons">
-  <div class="screen-head"><button class="btn back" data-nav="menu">← Back</button><h2>⚔️ Weapon Codex</h2><div class="screen-currency">72 weapons · 8 evolution tiers · 2 paths each</div></div>
+  <div class="screen-head"><button class="btn back" data-nav="menu">← Back</button><h2>⚔️ Weapon Codex</h2><div class="screen-currency">73 weapons · 8 evolution tiers · 2 paths each</div></div>
   <div id="weapon-grid" class="grid cols1"></div>
+</div>
+<div class="screen" id="screen-inventory">
+  <div class="screen-head"><button class="btn back" data-nav="menu">← Back</button><h2>🎒 Armory</h2><div id="inventory-count" class="screen-currency"></div></div>
+  <div id="inventory-body" class="panel-body"></div>
 </div>
 <div class="screen" id="screen-pets">
   <div class="screen-head"><button class="btn back" data-nav="menu">← Back</button><h2>🐾 Pets</h2><div id="pet-currency" class="screen-currency"></div></div>
