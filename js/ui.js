@@ -18,7 +18,7 @@ SM.UI = {
       'hud','hud-top','hp-fill','shield-fill','xp-fill','hud-level','hud-time','hud-gold','hud-gems','hud-wave','hud-weapons','bossbar','bossbar-fill','bossbar-name',
       'event-banner','event-name','event-timer-fill','levelup','levelup-cards','levelup-reroll','pause-menu','gameover','gameover-body','boss-intro',
       'blessing','blessing-cards','merchant','merchant-cards','toasts','banner','banner-title','banner-sub','confetti-layer','menu-currency','update-popup',
-      'joy-base','joy-knob','btn-dash','btn-pause','hud-kills']
+      'joy-base','joy-knob','btn-dash','btn-pause','hud-kills','challenge-modal','challenge-panel']
       .forEach(id => this.el[id.replace(/-/g, '_')] = $(id));
     this.buildMenu();
     this.bindGlobal();
@@ -107,6 +107,29 @@ SM.UI = {
     }, { passive: false });
     cv.addEventListener('touchend', e => { for (const t of e.changedTouches) if (t.identifier === jid) end(); });
     cv.addEventListener('touchcancel', e => { for (const t of e.changedTouches) if (t.identifier === jid) end(); });
+  },
+
+  /* ---------------- CHALLENGE LOUNGE ---------------- */
+  showChallenge(kind) {
+    const weekly = kind === 'weekly';
+    const ch = SM.Quests.getChallenge(kind);
+    const biome = SM.BIOMES[ch.biome];
+    const mods = ch.mods.map(id => SM.MODIFIER_MAP[id]).filter(Boolean);
+    const title = weekly ? 'WEEKLY GAUNTLET' : 'DAILY RUN';
+    const icon = weekly ? '🗓️' : '📅';
+    this.el.challenge_panel.innerHTML = `<div class="challenge-kicker">${icon} LIVE CHALLENGE · ${weekly ? 'RESETS MONDAY' : 'RESETS DAILY'}</div>
+      <h2>${title}</h2><p class="challenge-date">Seed locked · ${this.nextChallengeReset(weekly)}</p>
+      <div class="challenge-biome" style="--accent:${biome.accent}"><span>${biome.i}</span><div><b>${biome.n}</b><small>Featured arena</small></div></div>
+      <div class="challenge-mods">${mods.map(m => `<div class="challenge-mod"><span>${m.i}</span><div><b>${m.n}</b><small>${m.desc}</small></div></div>`).join('')}</div>
+      <p class="challenge-tip">Every player gets the same seed. Chase a personal best, complete quests, and climb the local leaderboard.</p>
+      <div class="challenge-actions"><button class="btn" id="challenge-cancel">← Back</button><button class="btn primary" id="challenge-start">⚔️ Enter Arena</button></div>`;
+    this.el.challenge_modal.classList.add('show');
+    this.el.challenge_panel.querySelector('#challenge-cancel').onclick = () => this.el.challenge_modal.classList.remove('show');
+    this.el.challenge_panel.querySelector('#challenge-start').onclick = () => { this.el.challenge_modal.classList.remove('show'); this.startRun(weekly ? { weekly: true } : { daily: true }); };
+    SM.Audio.sfx('event');
+  },
+  nextChallengeReset(weekly) {
+    return SM.Quests.nextReset(weekly);
   },
 
   /* ---------------- START RUN ---------------- */
@@ -401,8 +424,8 @@ SM.UI = {
     const bind = (id, fn) => { const e = root.querySelector('#' + id); if (e) e.addEventListener('click', fn); };
     bind('btn-play', () => this.startRun());
     bind('btn-quick', () => this.startRun({ quick: true }));
-    bind('btn-daily', () => this.startRun({ daily: true }));
-    bind('btn-weekly', () => this.startRun({ weekly: true }));
+    bind('btn-daily', () => this.showChallenge('daily'));
+    bind('btn-weekly', () => this.showChallenge('weekly'));
   },
 
   /* ---------------- CHARACTERS ---------------- */

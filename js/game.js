@@ -910,7 +910,7 @@ SM.Game = {
           const r = (def.range || 80) * area;
           const arc = def.arc || 1.5;
           const a0 = target ? aimA : p.dir;
-          w._slashFx = { a: a0, r, arc, t: 0.18, color: col };
+          w._slashFx = { a: a0, r, arc, t: 0.24, maxT: 0.24, color: col, weapon: def.id };
           const near = this.hash.query(p.x, p.y, r + 30, this._q);
           for (const e of near) {
             const d2 = dist2(p.x, p.y, e.x, e.y);
@@ -924,7 +924,7 @@ SM.Game = {
           if (def.wave) {
             run.projectiles.push(this.mkProj(p.x + Math.cos(a0) * 30, p.y + Math.sin(a0) * 30, a0, 380 * (s.projSpd || 1), dmg * 0.8, { size: 9 * (s.projSize || 1), color: col, element: elem, pierce: 99, life: 0.5, wave: true, w: wObj }));
           }
-          SM.Audio.sfx('shoot', elem);
+          SM.Audio.sfx('slash', elem);
           break;
         }
         case 'cone': {
@@ -2156,6 +2156,23 @@ SM.Game = {
         ctx.beginPath();
         ctx.arc(px, py, f.r, f.a - f.arc / 2, f.a + f.arc / 2);
         ctx.stroke();
+        // A readable, high-contrast weapon silhouette: the starter sword is never hidden by emoji/font support.
+        if (f.weapon === 'sword' || f.weapon === 'laser_sword') {
+          const swing = 1 - a;
+          const wa = f.a - f.arc * .52 + swing * f.arc * 1.04;
+          const hx = px + Math.cos(wa) * 10, hy = py + Math.sin(wa) * 10;
+          const tip = f.r + 22;
+          ctx.save(); ctx.translate(hx, hy); ctx.rotate(wa);
+          ctx.lineCap = 'round';
+          ctx.strokeStyle = '#fff'; ctx.lineWidth = 8; ctx.shadowColor = f.color; ctx.shadowBlur = 18;
+          ctx.beginPath(); ctx.moveTo(4, 0); ctx.lineTo(tip, 0); ctx.stroke();
+          ctx.strokeStyle = f.color; ctx.lineWidth = 4;
+          ctx.beginPath(); ctx.moveTo(4, 0); ctx.lineTo(tip, 0); ctx.stroke();
+          ctx.fillStyle = '#ffe6a2'; ctx.strokeStyle = '#7e4e30'; ctx.lineWidth = 3;
+          ctx.beginPath(); ctx.moveTo(tip + 10, 0); ctx.lineTo(tip - 1, -5); ctx.lineTo(tip - 1, 5); ctx.closePath(); ctx.fill(); ctx.stroke();
+          ctx.strokeStyle = '#ffd76a'; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(0,-7); ctx.lineTo(0,7); ctx.stroke();
+          ctx.restore();
+        }
         ctx.restore();
       }
     }
@@ -2321,6 +2338,16 @@ SM.Game = {
     ctx.moveTo(x, y - 5);
     ctx.lineTo(x + Math.cos(aa + 0.4) * 12, y - 5 + Math.sin(aa + 0.4) * 12);
     ctx.stroke();
+    // Persistent starter-weapon silhouette. This is drawn with Canvas geometry instead of an emoji,
+    // so the sword remains visible on every browser, OS, and font stack.
+    if (run.weapons && run.weapons.some(w => w.def.id === 'sword')) {
+      ctx.save(); ctx.translate(x + Math.cos(aa) * 8, y - 5 + Math.sin(aa) * 8); ctx.rotate(aa);
+      ctx.lineCap = 'round'; ctx.shadowColor = '#d9e8ff'; ctx.shadowBlur = 8;
+      ctx.strokeStyle = '#eaf4ff'; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(2,0); ctx.lineTo(18,0); ctx.stroke();
+      ctx.strokeStyle = '#ffd36a'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(18,0); ctx.lineTo(24,0); ctx.stroke();
+      ctx.strokeStyle = '#b77b43'; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(-3,-6); ctx.lineTo(-3,6); ctx.stroke();
+      ctx.restore();
+    }
     // head
     ctx.shadowColor = bodyCol; ctx.shadowBlur = p.atkFlash > 0 ? 16 : 8;
     ctx.fillStyle = bodyCol;

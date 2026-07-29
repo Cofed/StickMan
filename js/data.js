@@ -6,7 +6,7 @@
    ============================================================ */
 window.SM = window.SM || {};
 
-SM.VERSION = '1.0.0';
+SM.VERSION = '1.1.0';
 SM.VERSION_DATE = '2026-07-29';
 
 /* ---------------- RARITIES ---------------- */
@@ -490,6 +490,13 @@ SM.MODIFIERS.forEach(m => SM.MODIFIER_MAP[m.id] = m);
 
 /* ---------------- PATCH NOTES ---------------- */
 SM.PATCH_NOTES = [
+  { v:'1.1.0', date:'2026-07-29', title:'Neon polish update',
+    newChars:[], newWeapons:[],
+    balance:['Daily and weekly challenge lobbies now preview the seed, biome, and modifiers before entering'],
+    fixes:['Starter sword now renders as a crisp Canvas blade on every browser','Challenge buttons no longer launch a run accidentally'],
+    perf:['Premium HUD and menu visual pass with responsive mobile challenge panel'],
+    events:['New sword swing animation, slash trail, blade glint, and dedicated whoosh SFX'],
+    upcoming:['Co-op mode','PvP Arena','Battle Pass','Guilds','Seasonal events'] },
   { v:'1.0.0', date:'2026-07-29', title:'Launch!',
     newChars:['Knight','Mage','Hunter','Robot','Samurai','Pirate','Assassin','Ninja','Paladin','Necromancer','Dragon Rider','Cowboy','Monk','Viking','Alien'],
     newWeapons:['72 unique weapons with 8-tier evolution chains and dual evolution paths'],
