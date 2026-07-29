@@ -1,0 +1,14 @@
+/* Original lobby polish: better hierarchy without changing the classic centered menu */
+#screen-menu { overflow-y:auto; overflow-x:hidden; display:none; place-items:start center; padding:20px 12px 48px; }
+#screen-menu.active { display:grid; }
+#screen-menu .menu-wrap { width:min(720px,100%); margin:auto 0; padding:24px 18px 28px; border:1px solid rgba(126,170,255,.18); border-radius:24px; background:linear-gradient(145deg,rgba(16,25,52,.72),rgba(6,10,24,.72)); box-shadow:0 24px 70px rgba(0,0,0,.32),inset 0 1px rgba(255,255,255,.08); }
+#screen-menu .menu-buttons { gap:10px; margin-top:18px; }
+#screen-menu .menu-buttons .btn { min-height:46px; border-radius:13px; }
+#screen-menu .menu-buttons .btn:first-child { min-height:60px; font-size:22px; letter-spacing:1px; box-shadow:0 0 28px rgba(255,150,51,.25),inset 0 1px rgba(255,255,255,.45); }
+#screen-menu .menu-buttons .btn:not(:first-child) { background:linear-gradient(145deg,rgba(32,47,84,.75),rgba(12,18,38,.82)); }
+#screen-menu .menu-buttons .btn:hover { transform:translateY(-3px) scale(1.015); }
+#screen-menu .menu-currency { display:inline-block; padding:7px 15px; border-radius:999px; background:rgba(255,210,74,.07); border:1px solid rgba(255,210,74,.22); }
+#screen-menu .menu-char { display:inline-block; padding:6px 13px; border-radius:999px; background:rgba(90,208,255,.08); border:1px solid rgba(90,208,255,.17); }
+#screen-menu .menu-help { line-height:1.7; }
+@media(max-height:650px){#screen-menu{align-items:start;padding-top:12px}#screen-menu .menu-wrap{margin:0 auto;padding-top:16px;padding-bottom:20px}.logo{margin-bottom:10px}.menu-help{margin-top:12px}}
+@media(max-width:560px){#screen-menu{padding:10px 8px 36px}#screen-menu .menu-wrap{padding:18px 10px 22px;border-radius:18px}.menu-buttons{gap:7px}.menu-buttons .btn{min-height:42px!important;padding:9px 8px!important;font-size:12px!important}.menu-buttons .btn:first-child{font-size:19px!important;min-height:54px!important}}

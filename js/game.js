@@ -2331,6 +2331,9 @@ SM.Game = {
     const x = p.x - camO.x, y = p.y - camO.y;
     const s = run.stats;
     ctx.save();
+    // Subtle idle breathing keeps the hero alive even when the player is not moving.
+    const idleBob = Math.sin(this.clock * 3.2) * 1.35;
+    ctx.translate(0, idleBob);
     // shadow
     ctx.fillStyle = 'rgba(0,0,0,.35)';
     ctx.beginPath(); ctx.ellipse(x, y + 16, 12, 5, 0, 0, TAU); ctx.fill();
