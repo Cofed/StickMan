@@ -1,0 +1,27 @@
+/* MENU REDESIGN — clear hierarchy instead of a wall of identical buttons */
+#screen-menu { background:radial-gradient(ellipse at 50% 4%,rgba(64,104,208,.28),transparent 48%),linear-gradient(145deg,rgba(3,6,18,.95),rgba(8,13,31,.96)); }
+#screen-menu .menu-wrap { max-width:760px; padding:30px clamp(16px,4vw,42px) 25px; }
+#screen-menu .logo { margin-bottom:12px; }
+#screen-menu .logo-tag { opacity:.85; }
+#screen-menu .menu-currency { display:inline-block; padding:8px 16px; border:1px solid rgba(255,211,106,.25); border-radius:999px; background:rgba(255,211,106,.07); box-shadow:0 0 22px rgba(255,182,65,.08); }
+#screen-menu .menu-best { margin-top:8px; }
+#screen-menu .menu-char { display:inline-block; margin-top:8px; padding:7px 13px; border-radius:999px; color:#dbe8ff; background:rgba(102,154,255,.10); border:1px solid rgba(113,177,255,.2); }
+#screen-menu .menu-buttons { display:block; max-width:590px; margin:20px auto 0; }
+.menu-primary .btn { width:100%; min-height:58px; border-radius:16px; font:700 19px Orbitron,sans-serif; letter-spacing:1px; }
+.menu-section { margin-top:18px; padding-top:11px; border-top:1px solid rgba(135,178,255,.13); }
+.menu-section-title { color:#8298bd; font:700 10px Orbitron,sans-serif; letter-spacing:2.2px; text-align:left; margin:0 0 8px 4px; }
+.menu-section-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; }
+.menu-section-grid .btn { min-height:42px; padding:9px 8px; border-radius:11px; font-size:12px; color:#d8e5fa; }
+.play-modes .menu-section-grid { grid-template-columns:repeat(3,1fr); }
+.play-modes .btn { background:linear-gradient(145deg,rgba(45,83,150,.72),rgba(14,28,63,.88)); border-color:rgba(99,188,255,.28); }
+.collection .btn:nth-child(1),.collection .btn:nth-child(2) { color:#a8ddff; }
+.progression .btn { background:linear-gradient(145deg,rgba(56,47,101,.55),rgba(20,20,49,.78)); }
+.system .menu-section-grid { grid-template-columns:repeat(3,1fr); }
+.system .btn { min-height:36px; padding:7px 5px; font-size:11px; color:#a7b6cf; background:rgba(255,255,255,.035); border-color:rgba(145,166,205,.13); }
+@media (max-width:560px) {
+  #screen-menu .menu-wrap { padding:24px 12px 20px; }
+  .menu-section-grid,.play-modes .menu-section-grid,.system .menu-section-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .play-modes .btn:first-child { grid-column:auto; }
+  .menu-primary .btn { min-height:54px; }
+}
+@media (max-width:360px) { .menu-section-grid,.play-modes .menu-section-grid,.system .menu-section-grid { grid-template-columns:1fr; } }
