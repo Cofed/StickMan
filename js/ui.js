@@ -69,6 +69,7 @@ SM.UI = {
     bind('btn-resume', () => SM.Game.togglePause(false));
     bind('btn-quit', () => { SM.Game.togglePause(false); SM.Game.endRun(); });
     bind('btn-dash', () => { SM.Input.keys.Space = true; setTimeout(() => SM.Input.keys.Space = false, 100); });
+    bind('btn-fullscreen', () => this.toggleFullscreen());
     this.el.levelup_reroll.addEventListener('click', () => SM.Game.reroll());
     // One delegated interaction layer keeps dynamically-created cards and menu buttons consistent.
     document.addEventListener('pointerdown', e => {
@@ -120,6 +121,16 @@ SM.UI = {
     cv.addEventListener('touchcancel', e => { for (const t of e.changedTouches) if (t.identifier === jid) end(); });
   },
 
+  toggleFullscreen() {
+    const root = document.documentElement;
+    if (document.fullscreenElement) {
+      if (document.exitFullscreen) document.exitFullscreen();
+      return;
+    }
+    if (root.requestFullscreen) root.requestFullscreen().catch(() => {});
+    else if (root.webkitRequestFullscreen) root.webkitRequestFullscreen();
+  },
+
   /* ---------------- CHALLENGE LOUNGE ---------------- */
   showChallenge(kind) {
     const weekly = kind === 'weekly';
@@ -145,6 +156,8 @@ SM.UI = {
 
   /* ---------------- START RUN ---------------- */
   startRun(opts = {}) {
+    // Play is a user gesture, so browsers permit the lobby to become a true borderless fullscreen game.
+    if (!document.fullscreenElement && document.documentElement.requestFullscreen) document.documentElement.requestFullscreen().catch(() => {});
     SM.Audio.init(); SM.Audio.resume();
     const save = SM.Save.data;
     let o = { char: opts.char || save.selectedChar };
