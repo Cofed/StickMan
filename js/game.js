@@ -919,6 +919,9 @@ SM.Game = {
           const arc = def.arc || 1.5;
           const a0 = target ? aimA : p.dir;
           w._slashFx = { a: a0, r, arc, t: 0.24, maxT: 0.24, color: col, weapon: def.id };
+          // Layered sword feedback: sparks, dust, a tiny camera punch, and a readable hit-stop-like flash.
+          for (let k = 0; k < 8 * SM.Particles.quality; k++) SM.Particles.spawn(p.x + Math.cos(a0) * r * rand(.45, .95), p.y + Math.sin(a0) * r * rand(.45, .95), { speed: rand(50, 170), ang: a0 + rand(-arc / 2, arc / 2), life: rand(.12, .28), size: rand(2, 4), color: col, drag: 5, glow: true });
+          this.shake(2.5); this.zoomPulse(1.025);
           const near = this.hash.query(p.x, p.y, r + 30, this._q);
           for (const e of near) {
             const d2 = dist2(p.x, p.y, e.x, e.y);
@@ -2155,15 +2158,17 @@ SM.Game = {
         const f = w._slashFx;
         if (f.t <= 0) { w._slashFx = null; continue; }
         const px = run.player.x - camO.x, py = run.player.y - camO.y;
-        const a = clamp(f.t / 0.18, 0, 1);
+        const a = clamp(f.t / (f.maxT || 0.24), 0, 1);
+        const progress = 1 - a;
         ctx.save();
-        ctx.globalAlpha = a;
-        ctx.strokeStyle = f.color;
-        ctx.shadowColor = f.color; ctx.shadowBlur = 12;
-        ctx.lineWidth = 6;
-        ctx.beginPath();
-        ctx.arc(px, py, f.r, f.a - f.arc / 2, f.a + f.arc / 2);
-        ctx.stroke();
+        // Three-pass slash: soft bloom, colored core, then a hot white edge.
+        ctx.globalAlpha = a * .28;
+        ctx.strokeStyle = f.color; ctx.shadowColor = f.color; ctx.shadowBlur = 28; ctx.lineWidth = 16;
+        ctx.beginPath(); ctx.arc(px, py, f.r + progress * 9, f.a - f.arc / 2 + progress * .25, f.a + f.arc / 2 + progress * .25); ctx.stroke();
+        ctx.globalAlpha = a * .88; ctx.shadowBlur = 14; ctx.lineWidth = 8;
+        ctx.beginPath(); ctx.arc(px, py, f.r + progress * 9, f.a - f.arc / 2 + progress * .25, f.a + f.arc / 2 + progress * .25); ctx.stroke();
+        ctx.globalAlpha = a; ctx.strokeStyle = '#ffffff'; ctx.shadowBlur = 5; ctx.lineWidth = 2.5;
+        ctx.beginPath(); ctx.arc(px, py, f.r + progress * 9, f.a - f.arc / 2 + progress * .25, f.a + f.arc / 2 + progress * .25); ctx.stroke();
         // A readable, high-contrast weapon silhouette: the starter sword is never hidden by emoji/font support.
         if (f.weapon === 'sword' || f.weapon === 'laser_sword') {
           const swing = 1 - a;

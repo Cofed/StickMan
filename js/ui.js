@@ -395,11 +395,13 @@ SM.UI = {
     const s = SM.Save.data;
     const best = s.stats.bestTime;
     const bestEl = document.getElementById('menu-best');
-    if (bestEl) bestEl.innerHTML = `Best run: <b>${best > 0 ? fmtTime(best) : '—'}</b> · Level <b>${s.stats.bestLevel || 1}</b> · Kills <b>${fmt(s.stats.kills)}</b>`;
+    if (bestEl) bestEl.innerHTML = `${best > 0 ? fmtTime(best) : '—'} · ${fmt(s.stats.kills)} kills`;
+    const levelEl = document.getElementById('menu-level');
+    if (levelEl) levelEl.textContent = s.stats.bestLevel || 1;
     const charEl = document.getElementById('menu-char');
     const ch = SM.CHARACTER_MAP[s.selectedChar];
     const pet = SM.PET_MAP[s.selectedPet];
-    if (charEl) charEl.innerHTML = `${ch.i} <b>${ch.n}</b> &nbsp; ${pet ? pet.i + ' ' + pet.n : ''}`;
+    if (charEl) charEl.textContent = `${ch.i} ${ch.n}${pet ? '  ·  ' + pet.i + ' ' + pet.n : ''}`;
   },
 
   /* ---------------- MENU BUILD ---------------- */
