@@ -156,8 +156,6 @@ SM.UI = {
 
   /* ---------------- START RUN ---------------- */
   startRun(opts = {}) {
-    // Play is a user gesture, so browsers permit the lobby to become a true borderless fullscreen game.
-    if (!document.fullscreenElement && document.documentElement.requestFullscreen) document.documentElement.requestFullscreen().catch(() => {});
     SM.Audio.init(); SM.Audio.resume();
     const save = SM.Save.data;
     let o = { char: opts.char || save.selectedChar };
@@ -440,13 +438,7 @@ SM.UI = {
       [null, '📰 Patch Notes', '', 'patchnotes'],
       [null, '💠 Credits', '', 'credits']
     ];
-    const button = b => `<button class="btn ${b[2]}" ${b[0] ? 'id="' + b[0] + '"' : ''} ${b[3] ? 'data-nav="' + b[3] + '"' : ''}>${b[1]}</button>`;
-    const group = (label, items, cls = '') => `<div class="menu-section ${cls}"><div class="menu-section-title">${label}</div><div class="menu-section-grid">${items.map(button).join('')}</div></div>`;
-    m.innerHTML = `<div class="menu-primary">${button(btns[0])}</div>
-      ${group('PLAY MODES', btns.slice(1, 4), 'play-modes')}
-      ${group('COLLECTION', btns.slice(4, 10), 'collection')}
-      ${group('PROGRESSION & COMMUNITY', btns.slice(10, 15), 'progression')}
-      ${group('SYSTEM', btns.slice(15), 'system')}`;
+    m.innerHTML = btns.map(b => `<button class="btn ${b[2]}" ${b[0] ? 'id="' + b[0] + '"' : ''} ${b[3] ? 'data-nav="' + b[3] + '"' : ''}>${b[1]}</button>`).join('');
     this.bindGlobal2(m);
   },
   bindGlobal2(root) {

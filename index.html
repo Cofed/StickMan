@@ -10,13 +10,6 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Rubik:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
-<link rel="stylesheet" href="css/overhaul.css">
-<link rel="stylesheet" href="css/aaa-polish.css">
-<link rel="stylesheet" href="css/menu-redesign.css">
-<link rel="stylesheet" href="css/menu-dashboard.css">
-<link rel="stylesheet" href="css/menu-final.css">
-<link rel="stylesheet" href="css/menu-top-icons.css">
-<link rel="stylesheet" href="css/fullscreen.css">
 </head>
 <body>
 <canvas id="game-canvas"></canvas>
@@ -58,35 +51,16 @@
 <!-- ======================= MAIN MENU ======================= -->
 <div class="screen active" id="screen-menu">
   <div class="menu-wrap">
-    <header class="menu-topbar">
-      <div class="menu-account"><span class="account-avatar">⚔</span><div><b id="menu-char"></b><small>READY FOR BATTLE</small></div></div>
-      <div class="menu-stat"><small>BEST RUN</small><b id="menu-best"></b></div>
-      <div class="menu-stat menu-level"><small>PROFILE LEVEL</small><b>Lv <span id="menu-level">1</span></b><i><span></span></i></div>
-      <div id="menu-currency" class="menu-currency"></div>
-      <div class="menu-quick-icons"><button class="btn" title="Notifications">♢</button><button class="btn" title="Mail">✉</button><button class="btn" title="Friends">♙</button><button class="btn" id="btn-fullscreen" title="Fullscreen">⛶</button></div>
-      <button class="btn menu-settings" data-nav="settings" title="Settings">⚙</button>
-    </header>
-    <div class="menu-layout">
-      <aside class="menu-sidebar">
-        <div class="logo"><div class="logo-sub">STICKMAN</div><div class="logo-main">SURVIVAL ARENA</div><div class="logo-tag">SURVIVE · EVOLVE · CONQUER</div></div>
-        <div class="menu-sidebar-label">OPERATIONS</div>
-        <div id="menu-buttons" class="menu-buttons"></div>
-        <div class="menu-help">WASD / ARROWS / TOUCH<br>Auto-attack · Space to dash</div>
-      </aside>
-      <main class="menu-hero">
-        <div class="hero-eyebrow">SECTOR 01 · NIGHTFALL PROTOCOL</div>
-        <h1>ENTER THE<br><strong>ARENA</strong></h1>
-        <p>Survive the swarm. Evolve your arsenal.<br>Become the last stick standing.</p>
-        <div class="hero-weapon-mark">⚔</div>
-      </main>
-      <aside class="menu-dashboard">
-        <div class="dash-card dash-update"><small>✦ NEW UPDATE</small><b>NEON<br>ASCENSION</b><button class="btn small" data-nav="patchnotes">VIEW PATCH NOTES</button></div>
-        <div class="dash-card"><div class="dash-head"><b>📅 DAILY CHALLENGE</b><span>LIVE</span></div><strong>Survive the night</strong><div class="dash-progress"><i></i></div><small>REWARD &nbsp; 🪙 500 &nbsp; 💎 10</small></div>
-        <div class="dash-card"><div class="dash-head"><b>◈ WEEKLY GAUNTLET</b><span>5d 23h</span></div><strong>Defeat the bosses</strong><div class="dash-progress purple"><i></i></div><small>REWARD &nbsp; 🪙 2,500 &nbsp; 💎 50</small></div>
-        <div class="dash-card dash-event"><div class="dash-head"><b>🔥 EVENT</b><span>ACTIVE</span></div><strong>GOLD RUSH</strong><small>Gold drops increased by 200%</small><button class="btn small" id="dash-event-btn">JOIN EVENT</button></div>
-      </aside>
+    <div class="logo">
+      <div class="logo-sub">STICKMAN</div>
+      <div class="logo-main">SURVIVAL ARENA</div>
+      <div class="logo-tag">Survive · Evolve · Conquer</div>
     </div>
-    <footer class="menu-footer"><span>◈ RANKED</span><span>♛ SEASON 1</span><span>✓ MISSIONS</span><span>▣ COLLECTION</span><span>🛒 STORE</span></footer>
+    <div id="menu-currency" class="menu-currency"></div>
+    <div id="menu-best" class="menu-best"></div>
+    <div id="menu-char" class="menu-char"></div>
+    <div id="menu-buttons" class="menu-buttons"></div>
+    <div class="menu-help">WASD / Arrows / Controller / Touch to move · Auto-attack · Space to dash · Esc to pause</div>
   </div>
 </div>
 
