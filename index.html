@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Stickman Survival Arena</title>
+<meta name="description" content="Stickman Survival Arena — a polished top-down survival arena. Auto-attack, evolve 72 weapons, fight bosses, unlock heroes, survive forever.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚔️</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Rubik:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<canvas id="game-canvas"></canvas>
+
+<!-- ======================= HUD ======================= -->
+<div id="hud" class="hidden">
+  <div id="hud-top">
+    <div class="hud-pill" id="hud-level">Lv 1</div>
+    <div class="hud-xp"><div id="xp-fill"></div></div>
+    <div class="hud-pill" id="hud-time">0:00</div>
+    <div class="hud-pill" id="hud-wave">Wave 1</div>
+    <div class="hud-pill gold" id="hud-gold">💰 0</div>
+    <div class="hud-pill" id="hud-kills">☠ 0</div>
+    <button class="hud-icon-btn" id="btn-pause" title="Pause (Esc)">⏸</button>
+  </div>
+  <div id="bossbar">
+    <div id="bossbar-name">Boss</div>
+    <div class="bossbar-track"><div id="bossbar-fill"></div></div>
+  </div>
+  <div id="event-banner">
+    <div id="event-name">Event</div>
+    <div class="event-track"><div id="event-timer-fill"></div></div>
+  </div>
+  <div id="hud-bottom">
+    <div class="hp-wrap">
+      <div class="hp-track"><div id="shield-fill"></div><div id="hp-fill"></div></div>
+    </div>
+    <div id="hud-weapons"></div>
+  </div>
+  <div id="joy-base"><div id="joy-knob"></div></div>
+  <button id="btn-dash">💨</button>
+</div>
+
+<!-- ======================= BANNER / TOASTS ======================= -->
+<div id="banner"><div id="banner-title"></div><div id="banner-sub"></div></div>
+<div id="toasts"></div>
+<div id="confetti-layer"></div>
+
+<!-- ======================= MAIN MENU ======================= -->
+<div class="screen active" id="screen-menu">
+  <div class="menu-wrap">
+    <div class="logo">
+      <div class="logo-sub">STICKMAN</div>
+      <div class="logo-main">SURVIVAL ARENA</div>
+      <div class="logo-tag">Survive · Evolve · Conquer</div>
+    </div>
+    <div id="menu-currency" class="menu-currency"></div>
+    <div id="menu-best" class="menu-best"></div>
+    <div id="menu-char" class="menu-char"></div>
+    <div id="menu-buttons" class="menu-buttons"></div>
+    <div class="menu-help">WASD / Arrows / Controller / Touch to move · Auto-attack · Space to dash · Esc to pause</div>
+  </div>
+</div>
+
+<!-- ======================= SUB SCREENS ======================= -->
+<div class="screen" id="screen-characters">
+  <div class="screen-head"><button class="btn back" data-nav="menu">← Back</button><h2>🦸 Heroes</h2><div id="char-currency" class="screen-currency"></div></div>
+  <div id="char-grid" class="grid"></div>
+</div>
+<div class="screen" id="screen-weapons">
+  <div class="screen-head"><button class="btn back" data-nav="menu">← Back</button><h2>⚔️ Weapon Codex</h2><div class="screen-currency">72 weapons · 8 evolution tiers · 2 paths each</div></div>
+  <div id="weapon-grid" class="grid cols1"></div>
+</div>
+<div class="screen" id="screen-pets">
+  <div class="screen-head"><button class="btn back" data-nav="menu">← Back</button><h2>🐾 Pets</h2><div id="pet-currency" class="screen-currency"></div></div>
+  <div id="pet-grid" class="grid"></div>
+</div>
+<div class="screen" id="screen-skills">
+  <div class="screen-head"><button class="btn back" data-nav="menu">← Back</button><h2>🌳 Permanent Skill Tree</h2><div id="skill-currency" class="screen-currency"></div></div>
+  <div id="skill-grid" class="grid"></div>
+</div>
+<div class="screen" id="screen-cosmetics">
+  <div class="screen-head"><button class="btn back" data-nav="menu">← Back</button><h2>🧴 Cosmetics</h2><div id="cosm-currency" class="screen-currency"></div></div>
+  <div id="cosm-body" class="panel-body"></div>
+</div>
+<div class="screen" id="screen-shop">
+  <div class="screen-head"><button class="btn back" data-nav="menu">← Back</button><h2>🛒 Shop</h2><div id="shop-currency" class="screen-currency"></div></div>
+  <div id="shop-body" class="panel-body"></div>
+</div>
+<div class="screen" id="screen-quests">
+  <div class="screen-head"><button class="btn back" data-nav="menu">← Back</button><h2>📜 Quests</h2></div>
+  <div id="quest-body" class="panel-body"></div>
+</div>
+<div class="screen" id="screen-achievements">
+  <div class="screen-head"><button class="btn back" data-nav="menu">← Back</button><h2>🏅 Achievements</h2><div id="ach-count" class="screen-currency"></div></div>
+  <div id="ach-grid" class="grid"></div>
+</div>
+<div class="screen" id="screen-leaderboards">
+  <div class="screen-head"><button class="btn back" data-nav="menu">← Back</button><h2>🏆 Leaderboards</h2><div class="screen-currency">Weekly · Local + Global (simulated)</div></div>
+  <div id="lb-body" class="panel-body"></div>
+</div>
+<div class="screen" id="screen-stats">
+  <div class="screen-head"><button class="btn back" data-nav="menu">← Back</button><h2>📊 Statistics</h2></div>
+  <div id="stats-body" class="panel-body narrow"></div>
+</div>
+<div class="screen" id="screen-settings">
+  <div class="screen-head"><button class="btn back" data-nav="menu">← Back</button><h2>⚙️ Settings</h2></div>
+  <div id="settings-body" class="panel-body narrow"></div>
+</div>
+<div class="screen" id="screen-patchnotes">
+  <div class="screen-head"><button class="btn back" data-nav="menu">← Back</button><h2>📰 Patch Notes</h2></div>
+  <div id="patch-body" class="panel-body narrow"></div>
+</div>
+<div class="screen" id="screen-credits">
+  <div class="screen-head"><button class="btn back" data-nav="menu">← Back</button><h2>💠 Credits</h2></div>
+  <div class="panel-body narrow credits">
+    <h3>Stickman Survival Arena</h3>
+    <p>Design, code, art direction & audio — built with vanilla HTML5 Canvas + WebAudio.<br>No engines. No dependencies. Just sticks.</p>
+    <p>🎮 Game Design · ⚔️ Combat · 🧠 Balancing · 🔊 Sound · ✨ Particles · 🚀 Optimization</p>
+    <p class="dim">Thank you for playing. Survive as long as you can.</p>
+  </div>
+</div>
+
+<!-- ======================= OVERLAYS ======================= -->
+<div id="levelup" class="overlay">
+  <div class="lu-title">LEVEL UP!</div>
+  <div class="lu-sub">Choose your upgrade</div>
+  <div id="levelup-cards" class="cards"></div>
+  <button id="levelup-reroll" class="btn">🎲 Reroll</button>
+</div>
+
+<div id="blessing" class="overlay">
+  <div class="lu-title bless">😇 AN ANGEL APPEARS</div>
+  <div class="lu-sub">"You fight well, mortal. Accept my blessing."</div>
+  <div id="blessing-cards" class="cards"></div>
+</div>
+
+<div id="merchant" class="overlay">
+  <div class="lu-title merch">🧙 MYSTERY MERCHANT</div>
+  <div class="lu-sub">"Psst... wares for the worthy."</div>
+  <div id="merchant-cards" class="merch-body"></div>
+</div>
+
+<div id="pause-menu" class="overlay">
+  <div class="lu-title">⏸ PAUSED</div>
+  <div class="pause-btns">
+    <button class="btn primary" id="btn-resume">▶ Resume</button>
+    <button class="btn danger" id="btn-quit">🏳 Abandon Run</button>
+  </div>
+</div>
+
+<div id="gameover" class="overlay">
+  <div class="go-title">💀 YOU DIED</div>
+  <div id="gameover-body"></div>
+  <div class="pause-btns">
+    <button class="btn primary" id="btn-retry">🔄 Run It Back</button>
+    <button class="btn" id="btn-gameover-menu">🏠 Main Menu</button>
+  </div>
+</div>
+
+<div id="boss-intro" class="boss-intro"></div>
+<div id="update-popup" class="overlay"><div class="up-inner"></div></div>
+
+<script src="js/data.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/game.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
